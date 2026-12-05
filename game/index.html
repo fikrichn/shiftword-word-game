@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHIFTWORD — Move one letter, make a new word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>SHIFTWORD</h1>
+    <p>Move one letter, make a new word.</p>
+  </header>
+
+  <!-- How to play: the rules, the controls, and the twist. -->
+  <main class="card" id="screen-howto">
+    <h2>How to play</h2>
+    <p><strong>The twist:</strong> take the start word and move <strong>exactly one letter</strong>
+    to a new spot. Same letters, new word. No letter changes, nothing added,
+    nothing taken away.</p>
+    <ol class="rules">
+      <li>Read the clue for the <strong>new</strong> word.</li>
+      <li>Type the new word and press <strong>Guess</strong> (or Enter).</li>
+      <li>A correct guess scores <strong>100 × your combo</strong> (×1 up to ×5).
+      A wrong guess costs <strong>1 life</strong> and resets the combo.</li>
+      <li><strong>Hint (−50 points)</strong> reveals the letter that moves.
+      <strong>Skip</strong> costs 1 life.</li>
+      <li>6 rounds, 3 lives. A perfect run is <strong>2,000 points</strong>.</li>
+    </ol>
+    <div class="example">
+      <div class="tiles" aria-hidden="true">
+        <span class="tile">E</span><span class="tile">A</span><span class="tile">R</span><span class="tile">T</span><span class="tile">H</span>
+      </div>
+      <p><strong>EARTH</strong> → move the <strong>H</strong> to the front → <strong>HEART</strong></p>
+      <p><em>Clue: “It beats in your chest.”</em></p>
+      <p>Swapping two letters does <strong>not</strong> count — CARE → RACE is no move at all.</p>
+    </div>
+    <p class="controls">Controls: type on your keyboard + Enter, or click the buttons.</p>
+    <button class="big-button" id="start-btn" type="button">Start playing</button>
+  </main>
+
+  <!-- Play: one round in progress. -->
+  <main class="card" id="screen-play" hidden>
+    <div class="hud">
+      <span id="hud-round">Round 1 of 6</span>
+      <span id="hud-score">Score 0</span>
+      <span class="lives" id="hud-lives">♥♥♥</span>
+      <span class="combo" id="hud-combo">Combo ×1</span>
+    </div>
+    <div class="tiles" id="start-tiles"></div>
+    <p class="clue-label">Clue</p>
+    <p class="clue" id="clue-text"></p>
+    <div class="guess-row">
+      <input id="guess-input" type="text" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" aria-label="Your guess">
+      <button id="guess-btn" type="button">Guess</button>
+    </div>
+    <div class="actions-row">
+      <button class="secondary" id="hint-btn" type="button">Hint (−50)</button>
+      <button class="secondary" id="skip-btn" type="button">Skip (−1 life)</button>
+    </div>
+    <p class="hint-line" id="hint-line"></p>
+    <p class="feedback" id="feedback"></p>
+  </main>
+
+  <!-- Round end: the move revealed, points earned. -->
+  <main class="card center" id="screen-roundend" hidden>
+    <div class="hud">
+      <span id="hud-round-end">Round</span>
+      <span id="hud-score-end">Score 0</span>
+      <span class="lives" id="hud-lives-end">♥♥♥</span>
+      <span class="combo" id="hud-combo-end">Combo ×1</span>
+    </div>
+    <h2 id="roundend-title">Correct!</h2>
+    <p id="roundend-move"></p>
+    <p class="roundend-points" id="roundend-points"></p>
+    <p>One letter moved, one new word made. Keep the combo climbing.</p>
+    <button class="big-button" id="next-btn" type="button">Next round</button>
+  </main>
+
+  <!-- Final score: the whole game, summed up. -->
+  <main class="card center" id="screen-final" hidden>
+    <h2>Final score</h2>
+    <p class="final-score" id="final-score">0</p>
+    <p class="final-stats" id="final-stats"></p>
+    <p class="final-message" id="final-message"></p>
+    <button class="big-button" id="again-btn" type="button">Play again</button>
+  </main>
+
+  <footer>SHIFTWORD — a word game about moving one letter. No network, no install.</footer>
+</div>
+
+<script src="js/words.js"></script>
+<script src="js/shift-check.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/rounds.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
